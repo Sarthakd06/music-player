@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Volume Control</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .controls {
+            margin-top: 20px;
+        }
+        input[type="range"] {
+            width: 300px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Music Player with Volume Control</h1>
+
+    <audio id="myAudio" controls>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="controls">
+        <label for="volumeSlider">Volume: </label>
+        <input type="range" id="volumeSlider" min="0" max="100" value="50">
+        <span id="volumeValue">50%</span>
+    </div>
+
+    <script>
+        const audio = document.getElementById('myAudio');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const volumeValue = document.getElementById('volumeValue');
+
+        // Initial volume
+        audio.volume = 0.5;
+
+        // Event listener for slider
+        volumeSlider.addEventListener('input', () => {
+            const volume = volumeSlider.value;
+            audio.volume = volume / 100;  // 0.0 to 1.0
+            volumeValue.textContent = volume + '%';
+        });
+    </script>
+
+</body>
+</html>
